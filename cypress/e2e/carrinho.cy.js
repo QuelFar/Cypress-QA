@@ -2,18 +2,18 @@ describe('Carrinho', () =>
 {
     beforeEach(() =>
     {
-        cy.visit("https://www.saucedemo.com/")
-        cy.get('[data-test="username"]').type("standard_user")
-        cy.get('[data-test="password"]').type("secret_sauce")
-        cy.get('[data-test="login-button"]').click()
-
-        cy.url().should("include", "/inventory.html")
+        cy.login()
     })
 
-    it("Deve adicionar produtos ao carrinho e acessar o carrinho", () => 
+    it("Deve adicionar produtos ao carrinho e acessar o carrinho", () =>
     {
+        cy.url().should("include", "/inventory.html")
+
         cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click()
         cy.get('[data-test="add-to-cart-sauce-labs-bike-light"]').click()
+
+        cy.get('[data-test="shopping-cart-badge"]')
+            .should('have.text', '2')
 
         cy.get('.shopping_cart_link').click()
 

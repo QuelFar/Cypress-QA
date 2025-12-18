@@ -2,15 +2,8 @@ describe("Login", () =>
 {
     it("Realizar login com sucesso", () =>
     {
-        // Arrange
-        cy.visit("https://www.saucedemo.com/")
-        
-        // Act
-        cy.get('[data-test="username"]').type("standard_user")
-        cy.get('[data-test="password"]').type("secret_sauce")
-        cy.get('[data-test="login-button"]').click()
+        cy.login()
 
-        // Assert
         cy.url().should("include", "/inventory.html")
         cy.get('.title').should("have.text", "Products")
     })
@@ -21,7 +14,7 @@ describe("Login", () =>
         cy.visit("https://www.saucedemo.com/")
 
         // Act
-        cy.get('[data-test="username"]').type("standard") // usuário errado
+        cy.get('[data-test="username"]').type("standard")
         cy.get('[data-test="password"]').type("secret_sauce")
         cy.get('[data-test="login-button"]').click()
 
